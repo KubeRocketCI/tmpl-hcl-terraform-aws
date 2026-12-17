@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: terraform
+    directories:
+      - /
+      - /envs/dev
+      - /envs/test
+    schedule:
+      interval: weekly
+      day: thursday
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: thursday
+    groups:
+      actions:
+        patterns: ["*"]
